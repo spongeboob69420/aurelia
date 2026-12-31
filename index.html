@@ -1,37 +1,66 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Aurelia · Fractal Flight</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Soul-Recycler · Fractal Flight</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d082b;color:ivory;font:14px Arial,sans-serif;overflow:hidden;user-select:none;touch-action:none}
 canvas,#menu{position:fixed;inset:0;width:100%;height:100%}#menu{background:linear-gradient(90deg,#080529da,transparent 65%),linear-gradient(0deg,#09041baa,transparent 28%);transition:opacity .35s}
 .play #menu{opacity:0;pointer-events:none}.play{cursor:none}
 main,footer,header{position:absolute;left:6.5%}header{top:6%;display:flex;align-items:center;gap:15px;letter-spacing:.32em;font-size:11px;text-transform:uppercase}
 main{top:49%;transform:translateY(-50%)}
-h1{font:normal 10.3vw/1 Georgia,'Times New Roman',serif;letter-spacing:-.055em;margin:0 0 .36em -.045em;color:#fff9ed}
+h1{font:normal 8.8vw/1 Georgia,'Times New Roman',serif;letter-spacing:-.055em;margin:0 0 .36em -.045em;color:#fff9ed}
 button{cursor:pointer;background:none;color:inherit;border:1px solid #ffffff66;border-radius:40px;display:flex;align-items:center;justify-content:center}
 #enter{background:#fff8e9;color:#221630;gap:18px;padding:17px 27px;font:bold 14px Arial;transition:transform .2s,box-shadow .2s}
 #enter:hover{transform:translateY(-2px);box-shadow:0 0 30px #ffbae780}
 #sound{position:absolute;right:5%;top:6%;height:45px;width:45px;background:#170e3380}#sound:hover{background:#523369aa}
 footer{bottom:7%;display:flex;flex-wrap:wrap;gap:2.6vw;align-items:center;font-size:13px;color:#fff9eeea}
 span{display:flex;align-items:center;gap:4px}kbd,footer svg{display:inline-grid;place-items:center;height:25px;min-width:25px;border:1px solid #ffffff66;border-radius:6px;font:12px/1 Arial;color:white;padding:0 5px;background:#ffffff0d}kbd:last-of-type,footer svg{margin-right:6px}footer svg{border:0;background:none;padding:0}
-@media(max-width:700px){h1{font-size:19vw}footer{gap:15px;max-width:90vw}main{top:58%}#menu{background:linear-gradient(0deg,#09051fee,transparent)}}
+@media(max-width:700px){h1{font-size:14vw}footer{gap:15px;max-width:90vw}main{top:58%}#menu{background:linear-gradient(0deg,#09051fee,transparent)}}
 #dust{pointer-events:none}
 #world{touch-action:none}
 #touch-pause,.touch-guide{display:none}
 .play.touch-flight #touch-pause{display:flex;position:fixed;z-index:2;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-height:44px;padding:0 14px;background:#170e33b8}
 @media(pointer:coarse){footer>.keyboard-guide{display:none}footer>.touch-guide{display:inline}}
+
+#settings{display:none}
+.paused #menu{background:linear-gradient(90deg,#090622ec,#0a0628a6 56%,#08051a35);overflow:auto;touch-action:pan-y}
+.paused main{position:relative;left:auto;top:auto;transform:none;width:min(390px,90vw);margin:clamp(35px,14vh,150px) auto 36px 6.5%}
+.paused footer,.paused header{display:none}
+.paused h1{font-size:clamp(33px,6vh,62px);margin-bottom:18px}
+.paused #settings{display:block;background:#100d28d9;border:1px solid #ffebc736;border-radius:19px;padding:12px 19px;margin-bottom:18px}
+#settings h2{font:normal 11px Arial;text-transform:uppercase;letter-spacing:.24em;color:#ffdb9b;margin:6px 0 10px}
+#settings label{display:flex;align-items:center;justify-content:space-between;min-height:45px;gap:15px;border-top:1px solid #ffffff17;cursor:pointer;font-size:15px}
+#settings input{appearance:none;margin:0;width:41px;height:23px;border-radius:18px;background:#504961;cursor:pointer}
+#settings input:before{display:block;content:'';margin:3px;width:17px;height:17px;border-radius:50%;background:#faf4ee;transition:transform .14s}
+#settings input:checked{background:#ffda92}
+#settings input:checked:before{transform:translateX(18px);background:#22152f}
+.paused #sound{top:15px;right:16px;z-index:1}
+@media(max-height:560px) and (min-width:600px){
+ .paused main{width:min(76vw,720px);margin:18px auto}
+ .paused #settings{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;padding:8px 15px;margin-bottom:10px}
+ #settings h2{grid-column:1/-1}.paused h1{margin-bottom:9px}
+ .paused #enter{padding:12px 21px}
+}
+@media(max-width:599px){.paused main{margin:65px auto 22px}}
 </style>
 <canvas id="world"></canvas><canvas id="dust"></canvas>
 <button id="touch-pause" type="button">Pause</button>
 <section id="menu">
 <header><svg width="48" height="48" viewBox="-24 -24 48 48" id="flower" fill="none" stroke="#ffe9be" stroke-width=".65"></svg>Fractal flight</header>
 <button id="sound" aria-label="Mute sound" title="Sound (M)"><svg viewBox="0 0 24 24" width="23" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-8v6"/><path id="slash" d="M2 2L22 22" opacity="0"/></svg></button>
-<main><h1>Aurelia</h1><button id="enter">Enter flight <svg width="21" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h18m-7-7 7 7-7 7"/></svg></button></main>
-<footer><span class="touch-guide">Hold and drag one finger to fly. Drag a second finger to look.</span><span class="keyboard-guide"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Fly</span><span class="keyboard-guide"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4"><rect x="5" y="1" width="14" height="22" rx="7"/><path d="M12 5v5"/></svg> Look</span><span class="keyboard-guide"><kbd>Q</kbd><kbd>E</kbd> Descend / rise</span><span class="keyboard-guide"><kbd>Shift</kbd> Boost</span><span class="keyboard-guide"><kbd>Esc</kbd> Pause</span></footer>
+<main><h1>Soul-Recycler</h1><section id="settings" aria-label="Flight settings">
+<h2>Flight settings</h2>
+<label>First person<input type="checkbox" role="switch" id="firstPerson"></label>
+<label>Dragon<input type="checkbox" role="switch" id="dragon" checked></label>
+<label>Machine elves<input type="checkbox" role="switch" id="elves" checked></label>
+<label>Color cycling<input type="checkbox" role="switch" id="cycleColors" checked></label>
+<label>Light trails<input type="checkbox" role="switch" id="trails" checked></label>
+<label>Wind streaks<input type="checkbox" role="switch" id="windLines" checked></label>
+</section><button id="enter">Enter flight <svg width="21" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h18m-7-7 7 7-7 7"/></svg></button></main>
+<footer><span class="touch-guide">Hold and drag one finger to fly. Drag a second finger to look. Double-tap to pause.</span><span class="keyboard-guide"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Fly</span><span class="keyboard-guide"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4"><rect x="5" y="1" width="14" height="22" rx="7"/><path d="M12 5v5"/></svg> Look</span><span class="keyboard-guide"><kbd>Q</kbd><kbd>E</kbd> Descend / rise</span><span class="keyboard-guide"><kbd>Shift</kbd> Boost</span><span class="keyboard-guide"><kbd>Esc</kbd> Pause</span></footer>
 </section>
 <script id="frag" type="x-shader/x-fragment">#version 300 es
 precision highp float;
 out vec4 color;
 uniform vec2 res;
-uniform float cycle;
+uniform float cycle, surge;
 uniform mat3 basis;
 uniform vec4 cells[24],limits[90],waves[24];
 uniform int cellCount,limitCount;
@@ -170,6 +199,13 @@ vec3 render(vec3 rd,vec3 bg){
  albedo=mix(albedo,vec3(1.,.58,.12),smoothstep(.42,.56,v));
  albedo=mix(albedo,vec3(.44,.044,.69),smoothstep(.56,.76,v));
  albedo=mix(albedo,vec3(.05,.84,.95),smoothstep(.76,1.,v));
+ if(surge>0.){
+  float lace=sin(2.5*fan+1.6*glint+tau*cycle)+cos(14.*h.z-7.*h.x);
+  float phase=tau*(1.65*value+cycle*2.)+lace+count*.13;
+  vec3 prism=.5+.5*cos(phase+vec3(0.,2.09,4.19));
+  float wire=pow(.5+.5*cos(phase*2.),6.);
+  albedo=mix(albedo,.075+1.13*prism*prism+vec3(1.,.86,.51)*wire*.72,surge);
+ }
  float shadow=1.;
  for(int i=0;i<6;i++){if(shadow<=0.)break;float a=e*3.*pow(2.6,float(i)); shadow=min(shadow,clamp(2.0*field(p+N*e*2.+L*a,tmp,e,false)/a,0.,1.));}
  ao*=.70+.30*shadow;
@@ -185,6 +221,11 @@ void main(){
  vec2 uv=(gl_FragCoord.xy-.5*res)/res.y;
  vec3 rd=basis*normalize(vec3(uv,-.84));
  vec3 bg=sky(rd);
+ if(surge>0.){
+  float rose=cos(13.*atan(rd.y,rd.x+.00001)+tau*cycle);
+  float arc=cos(36.*rd.z+3.*rose-tau*cycle);
+  bg+=surge*(.5+.5*cos(vec3(.2,2.,4.)+rose+rd.z*8.+cycle*tau))*(.12+.32*pow(.5+.5*arc,6.));
+ }
  vec3 col=render(rd,bg);
  color=vec4(col*(1.-.19*dot(uv,uv)),1.);
 }
@@ -399,10 +440,777 @@ class Shepard {
  }
 }
 
+// Dynamic indexed surfaces. Each vertex carries position, normal, UV and material.
+class Mesh {
+ constructor(){
+  this.vertices=new Float32Array(9*32768);
+  this.indices=new Uint32Array(196608);
+  this.reset();
+ }
+ reset(){this.n=this.i=0}
+ vertex(p,n,u,v,id){
+  if(9*this.n>=this.vertices.length){
+   const old=this.vertices;this.vertices=new Float32Array(old.length*2);this.vertices.set(old);
+  }
+  let j=9*this.n++;const a=this.vertices;
+  for(let k=0;k<3;k++){a[j+k]=p[k];a[j+3+k]=n[k]}
+  a[j+6]=u;a[j+7]=v;a[j+8]=typeof id==='string'?-1-parseInt(id.slice(1),16):id;
+ }
+ face(a,b,c){
+  if(this.i+3>this.indices.length){
+   const old=this.indices;this.indices=new Uint32Array(old.length*2);this.indices.set(old);
+  }
+  this.indices[this.i++]=a;this.indices[this.i++]=b;this.indices[this.i++]=c;
+ }
+ tri(a,b,c,id){
+  const j=this.n,n=meshUnit(meshCross(meshSub(b,a),meshSub(c,a)));
+  for(const p of [a,b,c])this.vertex(p,n,0,0,id);
+  this.face(j,j+1,j+2);
+ }
+ stitch(k){
+  const a=this.n-1,b=a-k-1;
+  this.face(b-1,b,a);this.face(a,a-1,b-1);
+ }
+ oval(p,r,id,axis=[0,1,0]){
+  const y=meshUnit(axis),z=meshUnit(meshCross(Math.abs(y[0])>.98?[0,0,1]:[1,0,0],y)),x=meshCross(y,z);
+  const k=Math.max(...r)>.13?16:Math.max(...r)>.048?10:7,h=Math.ceil(k*.58);
+  for(let i=0;i<=h;i++){
+   const v=i/h,b=Math.PI*(v-.5),s=Math.sin(b),c=Math.cos(b);
+   for(let j=0;j<=k;j++){
+    const u=j/k,a=u*6.2831853,f=c*Math.cos(a),g=c*Math.sin(a);
+    const q=[],n=[];
+    for(let l=0;l<3;l++){
+     q[l]=p[l]+x[l]*r[0]*f+y[l]*r[1]*s+z[l]*r[2]*g;
+     n[l]=x[l]*f/Math.max(.0001,r[0])+y[l]*s/Math.max(.0001,r[1])+z[l]*g/Math.max(.0001,r[2]);
+    }
+    this.vertex(q,meshUnit(n),u,v,id);
+    if(i&&j)this.stitch(k);
+   }
+  }
+ }
+ tube(ps,rs,id,k=12){
+  const end=ps.length-1,first=this.n;
+  let side=[1,0,0];
+  for(let i=0;i<=end;i++){
+   const lo=Math.max(i-1,0),hi=Math.min(i+1,end);
+   const d=meshSub(ps[hi],ps[lo]),t=meshUnit(d);
+   let up=meshCross(t,side);
+   if(Math.hypot(...up)<.001)up=meshCross(t,[0,1,0]);
+   up=meshUnit(up);side=meshCross(up,t);
+   const [rx,ry]=Array.isArray(rs[i])?rs[i]:[rs[i],rs[i]];
+   const slope=((rs[lo][0]??rs[lo])-(rs[hi][0]??rs[hi]))/Math.max(.0001,Math.hypot(...d));
+   for(let j=0;j<=k;j++){
+    const u=j/k,a=6.2831853*u,c=Math.cos(a),s=Math.sin(a),q=[],n=[];
+    for(let l=0;l<3;l++){
+     q[l]=ps[i][l]+rx*side[l]*c+ry*up[l]*s;
+     n[l]=side[l]*c*ry+up[l]*s*rx+t[l]*slope*(rx+ry)*.5;
+    }
+    this.vertex(q,meshUnit(n),u,i/end,id);
+    if(i&&j)this.stitch(k);
+   }
+  }
+  for(let i=1;i<k-1;i++){
+   this.face(first,first+i,first+i+1);this.face(this.n-1,this.n-i-1,this.n-i-2);
+  }
+ }
+}
+function meshSub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
+function meshUnit(a){const d=Math.hypot(...a)||1;return [a[0]/d,a[1]/d,a[2]/d]}
+function meshCross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+
+// The mount holds a world attitude while hovering. Thrust turns it
+// gradually into the flight frame, leaving the view free to orbit.
+class Actors {
+ constructor(gl,view){
+  this.home=view;
+  this.mesh=new Mesh();
+  this.gl=gl;
+  const program=this.program=gl.createProgram();
+  for(const [type,text] of [[gl.VERTEX_SHADER,`#version 300 es
+precision highp float;
+layout(location=0) in vec3 position;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec3 surface;
+uniform mat3 rot;
+uniform vec4 anchor;
+uniform float aspect,halo;
+out vec3 P,N;
+out vec2 uv;
+flat out float material;
+void main(){
+ P=position;N=rot*normal;uv=surface.xy;material=surface.z;
+ vec3 q=(rot*position+N*halo)*anchor.w;
+ float d=anchor.z-q.z;
+ gl_Position=vec4((anchor.xy*(material>=11.?anchor.z:d)+q.xy*1.68)*vec2(1./aspect,1.),d-.1,d);
+}
+`],[gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;
+precision highp int;
+in vec3 P,N;
+in vec2 uv;
+flat in float material;
+out vec4 color;
+uniform float clock,halo;
+float hash(vec2 p){
+ vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);
+}
+void main(){
+ int m=int(material);
+ vec3 n=normalize(N);
+ float rim=pow(1.-abs(n.z),2.);
+ float lam=max(0.,dot(n,normalize(vec3(-.48,.86,.3))));
+ float spec=pow(max(0.,dot(n,normalize(vec3(-.34,.61,.77)))),22.);
+ vec3 c=vec3(.795,.404,.158);
+ if(m<0){
+  uint h=uint(-material-1.);
+  c=vec3(h>>16,(h>>8)&255u,h&255u)/255.;
+ }
+ if(m==4){color=vec4(1.,.86-.39*rim+.07*sin(clock*7.+P.y*12.),.38-.33*rim,1.);return;}
+ if(m==1||m==2||m==5){
+  float y=P.y,z=P.z;
+  // Root body stripes in the longitudinal mesh coordinate so the
+  // coat follows the spine as the cat stretches.
+  if(m==1)z=uv.y*1.65-.89;
+  float a=m==1?z*53.+3.3*sin(y*5.+z*6.)+.6*sin(17.*y+z*7.)+1.2*sin(23.*z):
+   m==2?y*39.+5.*sin(z*6.+2.*y)+.51*sin(z*24.+y*7.):uv.y*57.;
+  a+=.15*sin(110.*y+z*52.)+.11*sin(71.*z+19.*y);
+  float hair=hash(floor(vec2(y*282.,z*117.+y*49.)))-.5;
+  a+=.46*hair;
+  float margin=clamp(fwidth(a)*.31,.09,.72);
+  float edge=.56+.18*sin(y*13.+z*17.);
+  float stripe=smoothstep(edge-margin,edge+margin,cos(a)+.22*sin(2.1*a+14.*y));
+  if(m==1){
+   float fork=cos(a*1.72-3.*sin(y*6.+z*4.));
+   stripe=max(stripe,smoothstep(.85-margin,.85+margin,fork)*smoothstep(.2,.8,sin(z*15.+y*5.)));
+  }
+  float cream=m==1?1.-smoothstep(-.93,-.33,cos(uv.x*6.2831853-1.570796)):
+   m==2?1.-smoothstep(-.64,-.39,y):smoothstep(.36,.95,uv.y);
+  c=mix(c,vec3(.995,.907,.745),cream);
+  c=mix(c,vec3(.093,.061,.046),stripe*(m==1?1.-cream*.78:1.));
+ }
+ if(m==6)c=vec3(.995,.927,.84);
+ if(m==7)c=vec3(.075,.04,.027);
+ if(m>=11){
+  // Luminous filaments carry phase along their length. View-dependent
+  // highlights travel around the tubes as the pilot moves past.
+  float pulse=sin(18.84956*uv.y+clock*3.+P.y*6.);
+  float phase=clock+P.y*3.8+P.z*3.1+P.x*2.+pulse*.47+float(m)*1.9;
+  vec3 hue=.5+.5*cos(phase+vec3(0.,2.094,4.189));
+  vec3 emission=.06+pow(hue,vec3(1.7));
+  if(halo>0.){
+   float energy=pow(abs(n.z),1.45)*(.155-halo*1.28);
+   color=vec4(emission*energy,0.);return;
+  }
+  float vein=pow(.5+.5*cos(28.*P.y+P.x*11.+P.z*14.-clock*3.),6.);
+  if(m==14){color=vec4(.024,.002,.086,1.);return;}
+  if(m==11)emission*=.2+.5*lam+.5*vein;
+  if(m==13)emission=mix(emission,vec3(1.,.78,.32),.46);
+  float filament=m==12||m==13?(.12+.36*pow(max(0.,n.z),6.)):0.;
+  color=vec4(emission*(.64+.72*lam+.34*pulse)+vec3(.79,.97,1.)*(.69*rim+.56*spec+filament+.18*vein),1.);
+  return;
+ }
+ if(m>=8){
+  vec3 prism=.64+.36*cos(vec3(0.,2.09,4.19)+n.x*4.+clock+P.y*5.);
+  vec3 gold=vec3(1.,.66,.12);
+  c=m==10?prism:gold;
+  if(m==8){
+   float row=floor(uv.y*83.);
+   vec2 cell=vec2(fract(uv.x*12.+.5*row)-.5,fract(uv.y*83.));
+   float scale=cell.y+.98*cell.x*cell.x;
+   c=mix(gold,prism,.27)*(1.-.5*smoothstep(.78,1.,scale));
+  }
+  color=vec4(c*(.64+.69*lam)+vec3(1.,.89,.55)*(rim*.82+spec+.56*float(m==9)),1.);return;
+ }
+ float grain=hash(floor((P.xy+P.z*vec2(.45,.83))*vec2(570.,320.)));
+ vec3 light=vec3(.58,.51,.49)+vec3(.66,.72,.79)*lam;
+ light+=vec3(.34,.18,.045)*max(0.,n.y)/(1.+3.*dot(P,P));
+ c=c*light*(.90+.20*grain)+vec3(.12,.085,.053)*spec+vec3(.19,.14,.12)*rim;
+ color=vec4(c,1.);
+}
+`]]){
+   const s=gl.createShader(type);gl.shaderSource(s,text);gl.compileShader(s);
+   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+   gl.attachShader(program,s);
+  }
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  for(const k of ['rot','aspect','anchor','clock','halo'])this[k]=gl.getUniformLocation(program,k);
+  this.vao=gl.createVertexArray();gl.bindVertexArray(this.vao);
+  this.vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.vb);
+  this.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,this.ib);
+  for(let i=0;i<3;i++){
+   gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,12*i);
+  }
+  gl.bindVertexArray(null);
+ }
+ follow(b,speed,dt){
+  if(speed<.015)return;
+  // Interpolate by a fraction of the shortest rotation, including roll.
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const h=this.home;
+  const a=Math.acos(clamp((h.reduce((s,v,i)=>s+dot(v,b[i]),0)-1)*.5,-1,1));
+  if(a<1e-5){this.home=b;return}
+  let axis=h.reduce((s,v,i)=>add(s,cross(v,b[i])),[0,0,0]);
+  if(hypot(...axis)<.00001)axis=h.map((v,i)=>add(v,b[i])).sort((p,q)=>hypot(...q)-hypot(...p))[0];
+  axis=unit(axis);
+  const r=a*(1-Math.exp(-dt*2.45*min(1,speed)));
+  this.home=h.map(v=>add(add(mul(v,cos(r)),cross(axis,v),sin(r)),axis,dot(axis,v)*(1-cos(r))));
+ }
+ orientation(view,bank){
+  const yaw=.17*bank,pitch=.245;
+  const [x,y,z]=this.home;
+  const side=add(mul(x,cos(yaw)),z,sin(yaw)),back=cross(side,y);
+  const up=add(mul(y,cos(pitch)),back,sin(pitch));
+  return [side,up,cross(side,up)].flatMap(v=>view.map(a=>v[0]*a[0]+v[1]*a[1]+v[2]*a[2]));
+ }
+ submit(rot,anchor){
+  const g=this.gl,m=this.mesh;
+  g.uniformMatrix3fv(this.rot,false,rot);g.uniform4fv(this.anchor,anchor);
+  g.bindBuffer(g.ARRAY_BUFFER,this.vb);
+  g.bufferData(g.ARRAY_BUFFER,m.vertices.subarray(0,m.n*9),g.STREAM_DRAW);
+  g.bufferData(g.ELEMENT_ARRAY_BUFFER,m.indices.subarray(0,m.i),g.STREAM_DRAW);
+  g.drawElements(g.TRIANGLES,m.i,g.UNSIGNED_INT,0);
+  m.reset();
+ }
+ draw(ch,b,ctx,w,h,speed,settings={dragon:true,trails:true},world){
+  const g=this.gl,m=this.mesh,t=ch.time,k=ch.effect,aspect=w/h;
+  g.useProgram(this.program);g.bindVertexArray(this.vao);
+  g.uniform1f(this.aspect,aspect);g.uniform1f(this.clock,t%6.283185307);
+  const phase=.55*t+.48*sin(.75*t),turn=cos(phase);
+  // Preserve depth within the dragon while ignoring the fractal behind it.
+  g.clear(g.DEPTH_BUFFER_BIT);
+  const range=1/ch.dragonRadius();
+  const x=min(aspect,1.6)*(.31*sin(phase)-.2*ch.bank)*(1-.6*k);
+  const y=.32+(.14*sin(.95*t)-.14*ch.lift)*(1-.76*k);
+  if(settings.dragon)buildDragon(m,t,clamp(turn-.73*ch.bank,-1,1),k);
+
+  if(settings.dragon)this.submit([1,0,0,0,1,0,0,0,1],[x,y,range,min(1,aspect*1.44)]);
+  const visitor=settings.elves&&ch.visitor(world,b,aspect);
+  if(visitor){
+   buildElf(m,t);
+   const count=m.i;
+   this.submit(visitor.rot,visitor.anchor);
+   // Reuse the resident geometry to surround individual moving filaments
+   // with light. Depth testing keeps the hidden side of each orbit dim.
+   g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);g.depthMask(false);
+   for(const radius of [.018,.04,.071]){
+    g.uniform1f(this.halo,radius);
+    g.drawElements(g.TRIANGLES,count,g.UNSIGNED_INT,0);
+   }
+   g.uniform1f(this.halo,0);g.depthMask(true);g.disable(g.BLEND);
+  }
+  if(settings.firstPerson){g.bindVertexArray(null);return}
+  // The near player rig always stays between the eye and the nearest wall.
+  g.clear(g.DEPTH_BUFFER_BIT);
+  const rot=this.orientation(b,ch.bank);
+  const rig=buildTiger(m,ch.gait,speed);
+  const size=(.153/4)*min(1,aspect*1.46),cx=.077*ch.bank,cy=-.476+.08*ch.lift;
+  this.submit(rot,[cx,cy,.65,.65*size]);
+  g.bindVertexArray(null);
+  const project=p=>{
+   const q=i=>p[0]*rot[i]+p[1]*rot[3+i]+p[2]*rot[6+i];
+   const scale=.84*h*size/(1-size*q(2));
+   return [w*.5+h*.5*cx+scale*q(0),h*(.5-.5*cy)-scale*q(1)];
+  };
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  const [hx,hy]=project(rig.head),scale=h*size;
+  // Tapered flame tongues lift from the shoulders and shed tiny sparks.
+  ctx.translate(hx,hy);ctx.scale(scale,scale);
+  for(let j=-3;j<=3;j++){
+   const side=j*.047,phase=t*5.2+j*2.4;
+   const tip=side+.073*sin(phase)+.039*sin(phase*1.8)-.22*ch.bank;
+   const height=.54-.086*abs(j)+.064*sin(phase*.9);
+   const fire=ctx.createLinearGradient(0,.27,0,-height);
+   fire.addColorStop(0,'rgba(255,68,0,.04)');
+   fire.addColorStop(.43,'rgba(255,105,12,.19)');
+   fire.addColorStop(1,'rgba(255,49,0,0)');
+   ctx.fillStyle=fire;ctx.beginPath();ctx.moveTo(side-.074,.27);
+   ctx.bezierCurveTo(side-.12,-.07,tip+.06,-height*.55,tip,-height);
+   ctx.bezierCurveTo(tip+.09,-height*.32,side+.08,-.06,side+.074,.27);
+   ctx.fill();
+   const u=mod(t*.87+j*.414,1);
+   ctx.fillStyle='rgba(255,185,49,'+(.85*(1-u))+')';
+   ctx.beginPath();ctx.arc(1.35*side+u*tip,-.12-u*.67,.022*(1-.6*u),0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();ctx.save();ctx.globalCompositeOperation='lighter';
+  for(const a of [1,.58,.21]){
+   const [x,y]=project(rig.head.map(v=>v*a)),r=h*size*(a===1?.91:.64);
+   const light=ctx.createRadialGradient(x,y,0,x,y,r);
+   light.addColorStop(0,'rgba(255,213,79,.23)');light.addColorStop(.38,'rgba(255,99,12,.19)');light.addColorStop(1,'rgba(255,128,34,0)');
+   ctx.fillStyle=light;ctx.fillRect(x-r,y-r,2*r,2*r);
+  }
+  if(settings.trails&&speed>.04)for(const p of rig.paws){
+   const [x,y]=project(p),[u,v]=project(add(p,[0,-.24,1],speed*.86));
+   const trail=ctx.createLinearGradient(x,y,u,v);
+   trail.addColorStop(0,'rgba(255,219,132,'+.68*speed+')');trail.addColorStop(1,'rgba(255,142,24,0)');
+   ctx.strokeStyle=trail;ctx.lineWidth=Math.max(1,size*h*.022);ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo((x+u)/2,v,u,v);ctx.stroke();
+  }
+  ctx.restore();
+ }
+}
+
+// A lung dragon. A travelling wave passes through a double coil, then
+// through the mane, digits and tail streamers with progressively more lag.
+function buildDragon(m,t,turn,effect){
+ const {sin,cos,hypot}=Math;
+ const add=(p,q,s=1)=>[p[0]+s*q[0],p[1]+s*q[1],p[2]+s*q[2]];
+ const norm=p=>{const d=hypot(...p)||1;return p.map(v=>v/d)};
+ const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+ const gold=8,light=9,opal=10,bronze='#8e431a',ivory='#ffe4a3',dark='#421526';
+ // Negative camera Z is forward. Each successive vertebra follows an
+ // earlier bend of the flight path, including its vertical and lateral drift.
+ const phase=1.92*t+.28*sin(.71*t)+.35*effect;
+ const keys=Array.from({length:17},(_,i)=>{
+  const u=i/16,lag=phase-8.4*u,bank=turn*cos(1.8*u)-.25*sin(.6*t-3*u);
+  const x=(.34+.23*u)*sin(lag)+.11*sin(1.68*lag+.4)+.42*bank*(1-2*u);
+  const y=.58-1.22*u+.215*cos(lag*.83)+.095*sin(3.4*u+t*.87);
+  return [x,y,-2.95+5.9*u+.08*sin(lag)];
+ });
+ const pts=[],rs=[];
+ const n=(keys.length-1)*6;
+ for(let i=0;i<=n;i++){
+  const j=Math.min(keys.length-2,Math.floor(i/6)),u=i/6-j;
+  const b=keys[j],c=keys[j+1],a=keys[j-1]||add(add(b,b),c,-1),d=keys[j+2]||add(add(c,c),b,-1);
+  pts.push(b.map((x,k)=>x+.5*u*((c[k]-a[k])+u*((2*a[k]-5*x+4*c[k]-d[k])+u*(3*(x-c[k])+d[k]-a[k])))));
+  rs.push(.087*(1-.9*(i/n)**3)*(.95+.07*sin(i*.12-1)));
+ }
+ m.tube(pts,rs,gold,16);
+ // Dorsal spines are faceted, backswept blades, with a warm leading edge.
+ function frameAt(i){
+  const f=norm(add(pts[i-1],pts[i+1],-1));
+  const side=norm(cross(f,[0,1,0])),v=cross(side,f);
+  const up=norm(add(v,side,.4*sin(phase-i*.14)));
+  return (x,y,z)=>add(add(add(pts[i],f,x),up,y),cross(f,up),z);
+ }
+ for(let i=3;i<n-1;i+=2){
+  const p=frameAt(i),r=rs[i];
+  const a=p(.34*r,.82*r,0),b=p(-.83*r,.82*r,0),tip=p(-.76*r,(1.61+.22*cos(i*.17))*r,0);
+  for(const s of [-1,1]){
+   const ridge=p(-.3*r,1.1*r,s*.16*r);
+   m.tri(a,ridge,tip,light);m.tri(ridge,b,tip,i%6?bronze:opal);
+   m.tri(a,b,ridge,gold);
+  }
+ }
+ const tail=frameAt(n-1);
+ for(let k=-2;k<=2;k++){
+  const plume=[];
+  for(let i=0;i<=7;i++){
+   const u=i/7;
+   plume.push(tail(-u*(.23-.027*Math.abs(k)),u*(k*.055+.049*sin(3*t-u*4)),u*(.042*k+.02*sin(t+k))));
+  }
+  m.tube(plume,[.009,.013,.021,.022,.017,.012,.007,.0008],k%2?opal:light,6);
+ }
+ // Tucked forearms with articulated wrists, four hooked talons per paw.
+ for(const j of [14,43])for(const s of [-1,1]){
+  const p=frameAt(j),curl=sin(phase-j*.13+s*.48),z=s*.17;
+  const wrist=[.012+.054*curl,-.235+.036*curl,z*1.54];
+  const [x,y,w]=wrist;
+  m.tube([p(0,0,0),p(-.07,-.068,z*.63),p(-.145,-.111,z),p(-.11,-.15,z*1.2),p(...wrist),p(x+.031,y-.032,w)],
+   [.045,.051,.031,.038,.024,.032],gold,8);
+  m.oval(p(x+.031,y-.033,w),[.027,.048,.028],bronze,norm(add(p(1,0,0),pts[j],-1)));
+  for(let k=0;k<4;k++){
+   const a=(k-1.5)*.48,dx=.103*cos(a),dy=.1*sin(a);
+   m.tube([p(x+.013,y-.02,w),p(x+.023+dx*.57,y-.031+dy*.65,w+s*.016),
+    p(x+.024+dx,y-.03+dy,w+s*.028),p(x+.018+dx,y-.042+dy,w+s*.01)],
+    [.017,.012,.007,.0008],ivory,5);
+  }
+ }
+ // Skull coordinates: longitudinal, dorsal and across the cheeks.
+ const F=norm(add(add(pts[0],pts[4],-1),[turn*.17,.055,-.38]));
+ const Z=norm(cross(F,[0,1,0])),U=cross(Z,F);
+ const h=(x,y,z)=>add(add(add(pts[0],F,x),U,y),Z,z);
+ const strand=(q,r,c,n=7)=>m.tube(q.map(a=>h(...a)),r,c,n);
+ m.oval(h(.019,.015,0),[.115,.156,.114],bronze,F);
+ m.oval(h(.148,-.017,0),[.065,.13,.078],'#d58322',F);
+ m.oval(h(.207,.012,0),[.048,.053,.081],bronze,F);
+ const gape=.015+.022*(1+cos(phase));
+ strand([[0,-.055,0],[.098,-.069,0],[.164,-.07-gape,0],[.23,-.05-gape,0]],[.036,.046,.041,.022],gold,10);
+ for(const s of [-1,1]){
+  // Eye socket, luminous iris, fierce brow and nostril.
+  m.oval(h(.086,.042,.086*s),[.037,.049,.032],dark,F);
+  m.oval(h(.10,.043,.105*s),[.019,.023,.019],light,F);
+  m.oval(h(.111,.044,.117*s),[.008,.015,.008],dark,U);
+  m.oval(h(.239,.03,.042*s),[.012,.019,.011],dark,Z);
+  strand([[.131,.062,.074*s],[.067,.085,.108*s],[-.008,.088,.126*s],[-.097,.105,.175*s]],[.009,.025,.017,.001],gold);
+  for(let k=0;k<3;k++){
+   const x=.14+.035*k;
+   strand([[x,-.041,.048*s],[x+.003,-.060,s*.049],[x-.009,-.077-(k===2?.023:0),.05*s]],[.011,.009,.0006],ivory,5);
+  }
+  strand([[-.017,.072,.058*s],[-.078,.154,.098*s],[-.18,.211,.14*s],[-.268,.242,.174*s],[-.318,.308,.185*s]],[.033,.026,.017,.011,.001],ivory,8);
+  strand([[-.109,.17,.118*s],[-.128,.232,.135*s],[-.121,.278,.16*s]],[.017,.011,.001],light);
+  strand([[-.17,.203,.14*s],[-.268,.179,.2*s],[-.329,.19,.214*s]],[.013,.009,.001],ivory);
+  for(let k=0;k<8;k++){
+   const a=k*.37+.27,b=.23+.085*sin(k*2.1+t);
+   const mane=[];
+   for(let i=0;i<=5;i++){
+    const u=i/5,r=.085+u*(.11+.05*sin(3*t-u*5+k*.46));
+    mane.push([.033-b*u,r*cos(a)+u*.065,s*r*sin(a)]);
+   }
+   strand(mane,[.018,.035,.032,.021,.011,.0008],k%3===1?opal:k%3?bronze:gold,6);
+  }
+  const barb=[],width=[];
+  for(let i=0;i<=21;i++){
+   const u=i/21;
+   barb.push([.182+.155*sin(5*u)-.42*u*u,-.024+.216*sin(4.4*u+s*.4+sin(t)*.42)*u-.04*u,s*(.057+.37*u+.05*sin(u*7+t)*u)]);
+   width.push(.0045*(1-.91*u));
+  }
+  strand(barb,width,light,5);
+ }
+ for(let k=-1;k<=1;k++)strand([[.20,-.064-gape,.028*k],[.173,-.123-gape,.043*k],[.11,-.17-gape+.014*k,.054*k],[.022,-.177-gape+.042*sin(3*t+k),.075*k]],[.016,.013,.009,.001],k?light:opal);
+ return {head:pts[0],tail:pts[n],forward:F};
+}
+
+// An articulated six-armed visitor inside a rotating, braided light cage.
+// Positive Z is the creature's local front. All surfaces share one depth pass.
+function buildElf(m,t){
+ const {sin,cos,PI}=Math,tau=2*PI;
+ const core=11,arc=12,fire=13,iris=14;
+ const orb=(p,r,c)=>m.oval(p,[r,r,r],c);
+ const path=(n,fn,r,mat,k=7)=>{
+  const pts=Array.from({length:n+1},(_,i)=>fn(i/n));
+  m.tube(pts,pts.map((_,i)=>typeof r==='function'?r(i/n):r),mat,k);
+ };
+ // Three precessing orbits with luminous nodes and staggered wave fronts.
+ for(let j=0;j<3;j++){
+  const a=t*.43+j*tau/3,b=.73+.32*sin(t*.71+j*2);
+  const ring=u=>{
+   const l=tau*u,r=.82+.077*cos(5*l-t*1.7+j);
+   const x=r*cos(l),y=r*sin(l),z=.095*sin(5*l-t*1.7+j);
+   const v=y*sin(b)+z*cos(b);
+   return [x*cos(a)-v*sin(a),y*cos(b)-z*sin(b),x*sin(a)+v*cos(a)];
+  };
+  path(72,ring,u=>.013+.006*sin(tau*u*5-t*2),j===1?fire:arc);
+  for(let i=0;i<5;i++)orb(ring(i/5+t*.069),.036,i%2?arc:fire);
+ }
+ // Faceted, hollow headdress with a different profile from every angle.
+ for(let i=0;i<9;i++){
+  const a=tau*i/9+.29*t;
+  const petal=(r,y,d=0)=>[r*cos(a+d),y,r*sin(a+d)];
+  const base=petal(.13,.21),l=petal(.235,.42,-.31),r=petal(.235,.42,.31);
+  const tip=petal(.34+.07*sin(t+i),.71+.1*cos(2*a)),ridge=petal(.33,.48);
+  for(const edge of [l,r]){
+   m.tri(base,edge,ridge,core);m.tri(ridge,edge,tip,arc);
+   m.tube([base,edge,tip],[.008,.018,.003],fire,5);
+  }
+ }
+ m.tube([[0,-.69,0],[0,-.35,0],[0,-.16,0],[0,.04,0],[0,.17,0],[0,.29,0]],
+  [.006,.105,.076,.24,.101,.142],core,16);
+ m.oval([0,.28,0],[.226,.175,.195],arc);
+ for(const s of [-1,1]){
+  m.oval([s*.095,.294,.161],[.055,.095,.042],iris,[s*.52,.84,0]);
+  orb([s*.091,.3,.201],.026,fire);
+  for(let j=0;j<3;j++){
+   const a=1.53*t+j*1.95;
+   const elbow=[s*(.32+.06*sin(a)),.21-j*.22,.14*cos(a)];
+   const palm=[s*(.48+.09*cos(a)),.28-j*.36+.145*sin(a),.31*sin(a*.83)];
+   m.tube([[s*.11,.066-j*.065,0],elbow,palm],[.055,.028,.017],arc,9);
+   orb(elbow,.05,fire);orb(palm,.041,core);
+   for(let l=-1;l<=1;l++)path(7,u=>[palm[0]+s*(.16*u-.06*u*u),palm[1]+u*(.086*l+.052*sin(a+u*3)),palm[2]+.11*u*u],u=>.015*(1-.9*u),fire,5);
+  }
+ }
+ // A pulsing heart and three helices descending into the tail.
+ orb([0,.013,.211],.095,fire);
+ for(let i=0;i<3;i++)path(34,u=>{
+  const a=10*u+i*tau/3-2*t,r=.19*(1-u)+.079*sin(PI*u);
+  return [r*cos(a),-.075-.72*u,r*sin(a)];
+ },u=>.026*(1-.9*u),i===0?fire:arc);
+}
+
+// Sagittal landmarks sampled over a gallop. Coordinates are (forward silhouette
+// pixel, vertical pixel) on a 360x202 reference, with the nose pointing left.
+// Cubic periodic interpolation keeps the velocity continuous at footfall.
+const gallopTracks={
+ skull:[82,57,80,49,77,62,73,80,74,98,84,92,86,77],
+ withers:[132,83,128,77,121,94,124,103,128,111,133,106,139,98],
+ middle:[166,83,169,86,166,98,166,102,166,102,166,93,166,86],
+ hip:[201,87,204,96,215,98,227,94,220,89,204,83,199,91],
+ elbow:[169,107,145,109,105,106,102,128,146,142,173,125,174,111],
+ carp:[135,133,101,100,74,137,63,159,136,168,158,151,145,140],
+ front:[129,151,92,130,56,150,49,170,125,175,170,166,159,158],
+ knee:[183,123,201,129,245,123,254,123,215,126,182,122,165,128],
+ heel:[213,143,234,156,277,119,289,132,253,111,225,116,204,144],
+ ankle:[201,168,231,171,289,142,301,148,253,140,205,153,173,167],
+ rear:[189,174,222,175,283,157,295,160,258,154,191,153,157,173],
+ tail:[-1,-1,.1,1,1,.45,-.7]
+};
+function buildTiger(m,t,speed){
+ const {sin,cos,PI}=Math,phase=t*1.93, stride=.68+.32*speed;
+ const sample=(track,offset=0,stride=2,index=0)=>{
+  const a=phase*7+offset,j=Math.floor(a),u=a-j;
+  const at=k=>gallopTracks[track][((j+k+7)%7)*stride+index];
+  const a0=at(-1),b=at(0),c=at(1),d=at(2);
+  return b+.5*u*(c-a0+u*(2*a0-5*b+4*c-d+u*(3*(b-c)+d-a0)));
+ };
+ const pose=(track,x=0,offset=0)=>[x,(80-sample(track,offset,2,1))/113,(sample(track,offset)-167)/113];
+ const add=([x,y,z],dx,dy,dz)=>[x+dx,y+dy,z+dz];
+ const mix=(a,b,f)=>a.map((x,i)=>x+(b[i]-x)*f);
+ const vec=(a,b)=>b.map((x,i)=>x-a[i]);
+ const H=pose('skull',.026*sin(PI*phase)),B=pose('middle'),F=pose('withers'),R=pose('hip');
+ const paws=[];
+ const neck=mix(H,F,.5);
+ // Continuous changing cross sections through the neck, ribcage and flank.
+ m.tube([add(H,0,0,-.07),H,neck,F,mix(F,B,.38),B,mix(B,R,.52),R,add(R,0,0,.125),add(R,0,.01,.19)],
+ [[.09,.12],[.158,.17],[.204,.239],[.217,.259],[.22,.27],[.197,.256],[.168,.216],[.191,.232],[.144,.181],[.053,.098]],1,24);
+ m.oval(add(neck,0,-.128,-.028),[.14,.245,.111],6,vec(H,F));
+ // Round off articulations by cutting corners on the varying-radius sweep.
+ function muscle(points,rs,n){
+  const P=[points[0]],S=[rs[0]];
+  for(let i=1;i<points.length-1;i++)for(const j of [i-1,i+1]){
+   P.push(mix(points[i],points[j],.21));
+   S.push(mix(rs[i],rs[j],.21));
+  }
+  P.push(points[points.length-1]);S.push(rs[rs.length-1]);m.tube(P,S,2,n);
+ }
+ for(const s of [-1,1]){
+  const off=s*.355,side=s*.146;
+  // Scapula slides over the ribcage, hind legs gather outside the wrists.
+  const fore=pose('withers',side,off),hind=pose('hip',s*.158,off);
+  const elbow=pose('elbow',s*.14,off),carp=pose('carp',s*.115,off),front=pose('front',s*.119,off);
+  const knee=pose('knee',s*.176,off),heel=pose('heel',s*.187,off),ankle=pose('ankle',s*.17,off),rear=pose('rear',s*.16,off);
+  const scap=add(fore,-s*.045,.155,.051);
+  const shoulder=add(fore,0,-.025,-.04);
+  muscle([scap,fore,shoulder,mix(shoulder,elbow,.63),elbow,mix(elbow,carp,.41),carp,front],
+    [[.054,.074],[.103,.145],[.107,.146],[.092,.119],[.079,.092],[.067,.084],[.051,.05],[.05,.046]],14);
+
+  muscle([add(hind,-s*.077,.212,0),add(hind,-s*.03,.121,0),hind,mix(hind,knee,.48),knee,mix(knee,heel,.55),heel,mix(heel,ankle,.5),ankle,rear],
+    [[.038,.077],[.098,.135],[.115,.18],[.113,.169],[.09,.117],[.072,.097],[.053,.066],[.045,.046],[.047,.049],[.054,.05]],16);
+
+  for(const [paw,joint] of [[front,carp],[rear,ankle]]){
+   const dir=vec(joint,paw),sz=Math.hypot(...dir);
+   const axis=[0,dir[1]/sz,dir[2]/sz];
+   m.oval(paw,[.072,.1,.066],6,axis);
+   for(let n=-1;n<=1;n++)
+    m.oval(add(paw,n*.043,.073*axis[1],.073*axis[2]),[.027,.052,.044],6,axis);
+   paws.push(paw);
+  }
+ }
+ // Curl travels from the sacrum down the tail with a delayed tip.
+ const tail=[],radii=[];
+ for(let i=0;i<=21;i++){
+  const u=i/21,v=sample('tail',-u*1.55,1);
+  tail.push(add(R,u*(.24*sin(2.7*t-3.5*u)+.16),.121+.29*v*sin(3.7*u)-.076*u+.092*sin(u*7-4*t)*u,.09+.895*u-.148*u**7));
+  radii.push(.057-.027*u-.013*u**20);
+ }
+ m.tube(tail,radii,5,12);
+ // Broad cheek ruff, nasal bridge, black lips, lower jaw and canine tips.
+ const face=(x,y,z)=>add(H,x,y,z);
+ m.oval(H,[.176,.183,.199],3);
+ m.oval(face(0,.009,-.132),[.103,.152,.079],3,[0,.6,.8]);
+ m.oval(face(0,-.127,-.158),[.1,.047,.103],7);
+ m.oval(face(0,-.16,-.171),[.088,.041,.086],6);
+ for(const s of [-1,1]){
+  const q=(x,y,z)=>face(x*s,y,z);
+  const stroke=(pts,width=.012,color=7)=>m.tube(pts.map(a=>q(...a)),pts.map((_,i)=>i===0||i===pts.length-1?.002:width),color,6);
+  m.oval(q(.118,-.066,.014),[.07,.121,.124],6,[s*.25,.97,0]);
+  m.oval(q(.116,.037,.012),[.07,.094,.124],3);
+  m.oval(q(.143,.146,.053),[.065,.08,.036],7,[s*.4,.83,.36]);
+  m.oval(q(.144,.143,.021),[.049,.062,.028],'#764935',[s*.4,.83,.36]);
+  m.oval(q(.151,.168,.086),[.034,.035,.012],6,[s*.4,.83,.36]);
+  m.oval(q(.054,-.086,-.195),[.073,.062,.085],6);
+  m.oval(q(.055,-.069,-.196),[.074,.053,.08],3);
+  m.tube([q(.069,-.112,-.239),q(.062,-.151,-.234)],[.012,.001],6,7);
+  // White supraorbital band and hooded amber eyes.
+  m.oval(q(.087,.068,-.145),[.064,.027,.032],6,[s*-.41,.91,.03]);
+  m.oval(q(.088,.032,-.169),[.048,.029,.026],7,[s*-.4,.88,.17]);
+  m.oval(q(.091,.032,-.182),[.026,.021,.019],'#eca53e');
+  m.oval(q(.092,.032,-.197),[.012,.018,.008],7);
+  m.oval(q(.092,.04,-.204),[.006,.006,.004],'#fffdf6');
+  stroke([[.042,.04,-.186],[.078,.051,-.182],[.128,.071,-.132],[.158,.086,-.044]]);
+  stroke([[.046,.03,-.172],[.068,-.006,-.189],[.087,-.038,-.211],[.105,-.062,-.23]],.008);
+  stroke([[.101,.029,-.153],[.144,.01,-.124],[.172,-.012,-.09],[.176,-.068,-.012],[.156,-.167,.011]],.013);
+  stroke([[.109,-.03,-.171],[.141,-.049,-.119],[.179,-.088,-.06],[.14,-.135,-.028]],.01);
+  stroke([[.132,.13,-.015],[.176,.067,.028],[.176,-.014,.061],[.146,-.114,.082]],.017);
+  stroke([[.015,.115,-.153],[.048,.106,-.151],[.095,.115,-.106],[.122,.132,-.019]],.012);
+  stroke([[.008,.17,-.087],[.044,.149,-.103],[.083,.142,-.079],[.117,.131,-.026]],.013);
+  stroke([[.016,.175,.05],[.073,.164,.037],[.103,.128,.067],[.119,.113,.1]],.012);
+  for(let j=0;j<4;j++)stroke([[.089,-.09,-.216],[.127,-.084-j*.01,-.236],[.218,-.108-j*.015,-.259+j*.022]],.0019,6);
+ }
+ m.oval(face(0,-.049,-.266),[.059,.032,.027],'#5c3130');
+ m.oval(face(0,-.065,-.275),[.041,.023,.017],7);
+ m.tube([face(0,.112,-.145),face(0,.173,-.066),face(0,.185,0),face(0,.17,.085)],[.003,.015,.019,.004],7,7);
+ // A continuous luminous human silhouette. Knees clasp the barrel, spine
+ // follows the saddle, wrists reach towards the moving scruff.
+ const hip=add(B,0,.285,0),rise=.021*cos(phase*2*PI+.28)*stride;
+ const torso=add(hip,0,.364+rise,-.164+.045*sin(phase*2*PI));
+ const baseNeck=add(torso,0,.067,-.038),head=add(baseNeck,0,.139,-.025);
+ m.tube([add(hip,0,-.046,0),hip,mix(hip,torso,.39),mix(hip,torso,.78),torso,baseNeck,head],
+  [[.098,.079],[.137,.108],[.104,.081],[.148,.1],[.152,.085],[.054,.053],[.044,.043]],4,16);
+ m.oval(head,[.078,.108,.089],4,[0,.98,-.12]);
+ m.oval(add(head,0,-.042,-.027),[.059,.065,.065],4);
+ m.oval(add(head,0,-.023,-.091),[.013,.022,.016],4);
+ for(const s of [-1,1]){
+  const thigh=add(hip,s*.09,.004,0),k=add(hip,s*.245,-.269,-.211),foot=add(hip,s*.24,-.583,-.024);
+  m.tube([thigh,add(mix(thigh,k,.5),s*.043,.028,-.016),k,mix(k,foot,.36),foot],
+   [.091,.083,.056,.059,.033],4,12);
+  m.oval(k,[.056,.062,.057],4);
+  m.oval(add(foot,0,-.034,-.045),[.04,.101,.04],4,[0,-.34,-.93]);
+  const shoulder=add(torso,s*.144,-.009,0),elbow=add(torso,s*.181,-.237,-.031);
+  const hand=add(neck,s*.096,.153,.075);
+  m.oval(shoulder,[.062,.062,.066],4);
+  m.tube([shoulder,mix(shoulder,elbow,.44),elbow,mix(elbow,hand,.3),hand],[.057,.054,.038,.042,.027],4,11);
+  m.oval(elbow,[.04,.042,.04],4);
+  m.oval(hand,[.036,.064,.041],4,vec(elbow,hand));
+ }
+ return {paws,head};
+}
+
+// Track encounters in the same fixed-point coordinates as the fractal.
+// A short probe along the flight path keeps each visitor reachable as
+// local scale changes. The anchor remains fixed if the pilot turns away.
+class Chase {
+ constructor(){
+  this.yaw=this.pitch=this.time=this.effect=this.age=this.bank=this.lift=this.gait=0;
+  this.wait=9;
+  this.pursuit=.45;
+  this.flightAge=0;
+  this.boostGain=0;
+  this.flash=null;
+  this.elf=null;
+  this.remaining=0;
+  this.storageKey='soul-recycler.elves.1';
+  this.anchors=[];
+  this.layers=new Map();
+  this.inside=new Set();
+  try{
+   const data=JSON.parse(localStorage.getItem(this.storageKey)||'[]');
+   for(const {point,bits,span,trim,depth} of data){
+    if(!Array.isArray(point)||point.length!==3||!point.every(n=>typeof n==='string'&&/^-?\d+$/.test(n)))continue;
+    if(![bits,trim,depth].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1000000))continue;
+    if(trim>bits||2*depth>bits||!Number.isFinite(span)||span<=0)continue;
+    this.remember({point:point.map(BigInt),bits,span,trim,depth});
+   }
+  }catch{/* Storage is optional in embedded and private browsers. */}
+  this.encounters=this.anchors.length;
+ }
+ remember(e){
+  this.anchors.push(e);
+  if(!this.layers.has(e.depth))this.layers.set(e.depth,[]);
+  this.layers.get(e.depth).push(e);
+ }
+ place(world,dir,right){
+  const probe=new World();
+  probe.bits=world.bits;
+  probe.point=world.point.slice();
+  const tilt=.095*Math.cos(2.39996*this.encounters);
+  const heading=dir.map((v,i)=>v+right[i]*tilt);
+  for(let i=0;i<42;i++)probe.advance(heading,.086);
+  // Discard only spare precision, even after a long return from deep zoom.
+  const {depth}=world.sample();
+  const trim=Math.max(0,probe.bits-2*depth-48);
+  const diff=probe.point.map((p,i)=>Number((p-(world.point[i]<<BigInt(probe.bits-world.bits)))>>BigInt(trim)));
+  this.elf={bits:probe.bits,point:probe.point,trim,depth,span:Math.hypot(...diff)};
+  this.remember(this.elf);
+  try{
+   localStorage.setItem(this.storageKey,JSON.stringify(this.anchors,(_,v)=>typeof v==='bigint'?String(v):v));
+  }catch{/* Keep every anchor in memory when persistence is unavailable. */}
+  this.age=0;
+  this.encounters++;
+ }
+ relative(world,e=this.elf){
+  const bits=Math.max(world.bits,e.bits);
+  return e.point.map((p,i)=>Number(((p<<BigInt(bits-e.bits))-
+   (world.point[i]<<BigInt(bits-world.bits)))>>BigInt(e.trim+bits-e.bits))/e.span);
+ }
+ // Zooming indefinitely into a wall can leave the pilot physically
+ // inside a coarse anchor forever. Limit proximity to local scales.
+ nearest(world,state){
+  if(!this.anchors.length)return null;
+  if(this.lastPoint!==world.point){
+   this.depth=(state||world.sample()).depth;
+   this.lastPoint=world.point;
+  }
+  const d=this.depth;
+  for(const e of this.inside){
+   if(Math.abs(d-e.depth)>5||Math.hypot(...this.relative(world,e))>.55)this.inside.delete(e);
+  }
+  let best=4,nearest=null;
+  for(let i=d-4;i<=d+4;i++)for(const e of this.layers.get(i)||[]){
+   if(this.inside.has(e))continue;
+   const distance=Math.hypot(...this.relative(world,e));
+   if(distance<best){best=distance;nearest=e}
+  }
+  return nearest;
+ }
+ // A diminishing angular size with a legible lower bound. The surge
+ // briefly offsets the retreat, even under sustained forward boost.
+ dragonRadius(){
+  const base=.024+.015/(1+.034*this.flightAge);
+  const fade=this.remaining/13;
+  return base*(1+this.effect*(.053+.082*this.boostGain)*(.55+.45*fade));
+ }
+ update(world,basis,v,dt,state,enabled=true){
+  this.time+=dt;
+  this.flightAge+=dt*(.65+.35*Math.min(1,Math.max(0,-v[2])));
+  const boost=Math.min(1,Math.max(0,(-v[2]-1)/1.65));
+  this.boostGain+=(boost-this.boostGain)*(1-Math.exp(-dt*5));
+  const speed=Math.min(1,Math.hypot(...v));
+  const target=Math.max(0,Math.min(1,.24-v[2]*.49));
+  this.pursuit+=(target-this.pursuit)*(1-Math.exp(-dt*1.35));
+  this.gait+=dt*(.38+.62*speed);
+  const ease=1-Math.exp(-dt*4);
+  this.bank+=(Math.tanh(v[0]*1.5+(this.yaw||0)*4)-this.bank)*ease;
+  this.lift+=(Math.tanh(v[1]+(this.pitch||0)*4)-this.lift)*ease;
+  this.yaw=(this.yaw||0)*(1-ease);
+  this.pitch=(this.pitch||0)*(1-ease);
+  if(!enabled)return;
+  const nearest=this.nearest(world,state);
+  if(this.elf!==nearest)this.age=0;
+  this.elf=nearest;
+  if(this.remaining>0){
+   this.remaining=Math.max(0,this.remaining-dt);
+   const x=Math.min(1,(13-this.remaining)/2,this.remaining/3);
+   this.effect=x*x*(3-2*x);
+   return;
+  }
+  if(this.elf){
+   this.age+=dt;
+   const distance=Math.hypot(...this.relative(world));
+   if(distance<.29){
+    const p=this.relative(world);
+    const [x,y,z]=basis.map(a=>a.reduce((s,n,i)=>s+p[i]*n,0));
+    this.flash=z<-.04?[-.84*x/z,.84*y/z,-.115/z]:null;
+    this.inside.add(this.elf);
+    this.remaining=13;
+    this.wait=32+13*Math.sin(this.encounters*2.4)**2;
+    this.elf=null;
+   }
+  }else if(v[2]<-.2){
+   this.wait-=speed*dt;
+   if(this.wait<=0)this.place(world,basis[2].map(x=>-x),basis[0]);
+  }
+ }
+ // Transform both the fixed position and local axes into camera space.
+ // Neither the creature nor its nested rings rotate to face the viewer.
+ visitor(world,basis,aspect){
+  if(!this.elf)return null;
+  const p=this.relative(world);
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const [x,y,z]=basis.map(a=>dot(p,a));
+  if(z>=-.05)return null;
+  const depth=-z,fade=Math.min(1,this.age*2,2*(4-Math.hypot(...p)));
+  const size=.115*Math.max(0,fade);
+  if(!size||Math.abs(x)>depth*aspect/1.68+size*2||Math.abs(y)>depth/1.68+size*2)return null;
+  const yaw=this.time*.51+(this.elf.depth||0)*2.4;
+  const c=Math.cos(yaw),s=Math.sin(yaw);
+  const rot=[[c,0,s],[0,1,0],[-s,0,c]].flatMap(a=>basis.map(v=>dot(v,a)));
+  return {rot,anchor:[1.68*x/depth,1.68*y/depth,depth,size]};
+ }
+ draw(ctx,w,h){
+  if(this.flash&&this.remaining>12.25){
+   const u=(13-this.remaining)/.75,[x,y,d]=this.flash;
+   const size=Math.min(w*.34,d*h);
+   ctx.save();ctx.translate(w/2+x*h,h/2+y*h);
+   ctx.globalAlpha=(1-u)**2;
+   ctx.beginPath();ctx.arc(0,0,size*(.48+u*u*1.3),0,2*Math.PI);
+   ctx.lineWidth=2+6*u;ctx.strokeStyle='#fff6ab';ctx.stroke();ctx.restore();
+  }
+ }
+}
+
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('world'),dust=$('dust'),pen=dust.getContext('2d');
 for(let i=0;i<13;i++)$('flower').innerHTML+='<ellipse rx="7.1" ry="13" cy="-9" transform="rotate('+i*360/13+')"/>';
-const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false});
+const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:true,stencil:false});
 function fail(msg){$('enter').textContent=msg;throw Error(msg)}
 if(!gl)fail('Enable WebGL 2 and hardware acceleration');
 const program=gl.createProgram();
@@ -414,7 +1222,7 @@ void main(){gl_Position=vec4(float((gl_VertexID<<1)&2)*2.-1.,float(gl_VertexID&2
 }
 gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))fail(gl.getProgramInfoLog(program));
 gl.useProgram(program);
-const U={};for(const key of ['basis','res','cells','limits','cellCount','limitCount','first','radii','waves','detailHeight','cycle'])U[key]=gl.getUniformLocation(program,key);
+const U={};for(const key of ['basis','res','cells','limits','cellCount','limitCount','first','radii','waves','detailHeight','cycle','surge'])U[key]=gl.getUniformLocation(program,key);
 const colorPeriod=10;
 let activeTime=0;
 let tones,ctx,master,filter,pan,source,muted=false,active=false,started=false;
@@ -440,10 +1248,11 @@ function toggle(){muted=!muted;$('slash').setAttribute('opacity',+muted);$('soun
 $('sound').onclick=toggle;
 const {sin,cos,hypot,abs,min,max}=Math,mod=(x,n)=>x-n*Math.floor(x/n),clamp=(x,a,b)=>min(b,max(a,x));
 const add=(a,b,k=1)=>a.map((x,i)=>x+b[i]*k),mul=(a,k)=>a.map(x=>x*k);
-const space=new World();
+const space=new World(),chase=new Chase();
 let velocity=[0,0,0];
 let uploadedPoint=null,uploadedState=null;
 function uniforms(){
+ gl.uniform1f(U.surge,chase.effect);
  gl.uniform1f(U.cycle,activeTime/colorPeriod);
  gl.uniform1f(U.detailHeight,Math.min(1440,innerHeight*devicePixelRatio));
  // Rotation and palette changes leave the eye's field coordinates intact.
@@ -488,18 +1297,39 @@ function gpuBusy(){
  }
  return false;
 }
+const options={firstPerson:false,dragon:true,elves:true,cycleColors:true,trails:true,windLines:true};
+const prefKey='soul-recycler.controls.1';
+try{
+ const saved=JSON.parse(localStorage.getItem(prefKey));
+ for(const id in options)if(typeof saved?.[id]==='boolean')options[id]=saved[id];
+}catch{}
+for(const id in options){
+ const input=$(id);
+ input.checked=options[id];
+ input.onchange=()=>{
+  options[id]=input.checked;
+  if(!options.elves){
+   chase.remaining=chase.effect=0;chase.elf=chase.flash=null;
+  }
+  try{localStorage.setItem(prefKey,JSON.stringify(options))}catch{}
+  dirty=true;
+ };
+}
 const touches={move:null,look:null};
+let previousTap=null,tap=null;
 function start(event){
  const touchStart=event?.pointerType==='touch'||window.matchMedia?.('(pointer: coarse)').matches;
  document.body.classList.toggle('touch-flight',Boolean(touchStart));
  if(active)return;
  last=performance.now();nextDraw=0;lastDraw=-Infinity;elapsed=frames=0;
- active=true;document.body.classList.add('play');$('menu').inert=true;
+ active=true;document.body.classList.remove('paused');document.body.classList.add('play');$('menu').inert=true;
  started=true;
  audio().catch(console.warn);
  if(!touchStart)try{canvas.requestPointerLock()?.catch(()=>{})}catch{}
 }
 function pause(){
+ previousTap=tap=null;
+ if(started)document.body.classList.add('paused');
  active=false;touches.move=touches.look=null;keys.clear();velocity=[0,0,0];document.body.classList.remove('play');if(started)$('enter').firstChild.nodeValue='Resume flight ';$('menu').inert=false;
  if(document.pointerLockElement)document.exitPointerLock();
  mixAudio(0,0);dirty=true;
@@ -509,6 +1339,7 @@ $('touch-pause').onclick=pause;
 document.onpointerlockchange=()=>{if(!document.pointerLockElement&&active)pause()};
 window.onblur=pause;
 onkeydown=e=>{
+ if(!active&&e.code==='Enter'&&e.target?.tagName==='BUTTON')return;
  if(e.code==='Escape')pause();
  else if(e.code==='KeyM'&&!e.repeat)toggle();
  else if(!active&&e.code==='Enter')start();
@@ -521,6 +1352,7 @@ const unit=v=>mul(v,1/hypot(...v));
 const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
 let basis=[[1,0,0],[0,1,0],[0,0,1]];
 function rotateView(yaw,pitch){
+ if(active){chase.yaw+=yaw;chase.pitch+=pitch}
  const [right,up,back]=basis;
  const r=unit(add(mul(right,cos(yaw)),back,sin(yaw)));
  const b=add(mul(back,cos(yaw)),right,-sin(yaw));
@@ -529,10 +1361,13 @@ function rotateView(yaw,pitch){
  basis=[r,nextUp,cross(r,nextUp)];
 }
 rotateView(-.55,-.25);
+const actors=new Actors(gl,basis);
 function look(x,y){if(x||y)rotateView(x*.0022,-y*.0022)}
 onmousemove=e=>{if(active&&(document.pointerLockElement||e.buttons))look(e.movementX,e.movementY)};
 canvas.onpointerdown=e=>{
  if(!active||e.pointerType!=='touch')return;
+ if(touches.move||touches.look)previousTap=tap=null;
+ else tap={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp};
  const role=!touches.move?'move':!touches.look?'look':null;
  if(!role)return;
  document.body.classList.add('touch-flight');
@@ -541,6 +1376,7 @@ canvas.onpointerdown=e=>{
 };
 canvas.onpointermove=e=>{
  if(e.pointerType!=='touch')return;
+ if(tap?.id===e.pointerId&&hypot(tap.x-e.clientX,tap.y-e.clientY)>9)tap=previousTap=null;
  const aim=touches.look,move=touches.move;
  if(aim?.id===e.pointerId){
   look((e.clientX-aim.x)*1.7,(e.clientY-aim.y)*1.7);
@@ -549,7 +1385,22 @@ canvas.onpointermove=e=>{
   move.dx=e.clientX-move.x;move.dy=e.clientY-move.y;
  }
 };
-canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+// A normal pointerup also causes lostpointercapture. Only cancel the
+// tap still in progress, never the one that already completed.
+canvas.onpointerup=e=>{
+ if(tap?.id===e.pointerId){
+  const a=tap;tap=null;
+  const short=e.timeStamp-a.t<=235&&hypot(a.x-e.clientX,a.y-e.clientY)<=9;
+  if(short&&previousTap&&e.timeStamp-previousTap.t<=335&&hypot(a.x-previousTap.x,a.y-previousTap.y)<38){
+   pause();return;
+  }
+  previousTap=short?{x:a.x,y:a.y,t:e.timeStamp}:null;
+ }
+ releasePointer(e);
+};
+canvas.onpointercancel=canvas.onlostpointercapture=releasePointer;
+function releasePointer(e){
+ if(tap?.id===e.pointerId)tap=previousTap=null;
  for(const role of ['move','look'])if(touches[role]?.id===e.pointerId)touches[role]=null;
 };
 function touchThrust(){
@@ -562,13 +1413,13 @@ function touchThrust(){
 const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b));
 function camera(){return basis}
 const streaks=Array.from({length:89},()=>[Math.random(),Math.random(),Math.random()]);
-let windVisible=false;
+
 function wind(dt,v){
  const moving=hypot(...v)>=.03;
- if(!moving&&!windVisible)return;
+
  const W=dust.width,H=dust.height;pen.clearRect(0,0,W,H);
- windVisible=moving;
- if(!moving)return;
+
+ if(!moving||!options.windLines)return;
  pen.lineWidth=1.2;
  for(const a of streaks){
   let x=a[0]-.5,y=a[1]-.5;
@@ -583,11 +1434,14 @@ let last=performance.now();
 function frame(now){
  const raw=max(0,(now-last)/1000),dt=min(raw,.075);last=now;
  if(active){
-  activeTime=(activeTime+raw)%colorPeriod;
+  if(options.cycleColors)activeTime=(activeTime+raw)%colorPeriod;
   look(axis('ArrowRight','ArrowLeft')*dt*680,axis('ArrowDown','ArrowUp')*dt*680);
   let desired=add([axis('KeyD','KeyA'),axis('KeyE','KeyQ'),axis('KeyS','KeyW')],touchThrust());
   const boost=keys.has('ShiftLeft')||keys.has('ShiftRight');
-  desired=mul(desired,(boost?2.65:1)/max(1,hypot(...desired)));
+  const assist=options.dragon&&desired[2]<0?chase.effect:0;
+  const touchBoost=touches.move&&touches.move.dy < -82 && assist>0;
+  const thrust=boost?2.65+.85*assist:touchBoost?1+2.5*assist:1;
+  desired=mul(desired,thrust/max(1,hypot(...desired)));
   velocity=add(velocity,add(desired,velocity,-1),1-Math.exp(-dt*7));
   const speed=hypot(...velocity);
   if(speed>.001){
@@ -599,6 +1453,8 @@ function frame(now){
     space.advance(dir,distance/steps,state);
    }
   }
+  actors.follow(basis,speed,dt);
+  chase.update(space,basis,velocity,dt,uploadedPoint===space.point?uploadedState:undefined,options.elves);
   tones?.update(-velocity[2]+velocity[1]*.35,dt);
   mixAudio(min(speed,1.4),velocity[0]*.65);
  }
@@ -612,13 +1468,17 @@ function frame(now){
   const interval=1000/(idle?30:60);
   nextDraw=Math.max(now-interval*.49,nextDraw)+interval;
   wind(Math.min(.1,(now-lastDraw)/1000),velocity);
+  if(active&&options.elves)chase.draw(pen,dust.width,dust.height);
   lastDraw=now;resting=idle;lastBasis=basis;
   const scale=min(devicePixelRatio,Math.sqrt((active?1950000:3300000)/(innerWidth*innerHeight)))*(active?quality:1);
   let w=Math.round(innerWidth*scale),h=Math.round(innerHeight*scale);
   if(dirty||canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
+  gl.useProgram(program);gl.disable(gl.DEPTH_TEST);
   gl.uniform2f(U.res,w,h);uniforms();
   gl.uniformMatrix3fv(U.basis,false,camera().flat());
   gl.drawArrays(gl.TRIANGLES,0,3);dirty=false;
+  gl.enable(gl.DEPTH_TEST);
+  if(active&&(options.dragon||!options.firstPerson||(options.elves&&chase.elf)))actors.draw(chase,basis,pen,dust.width,dust.height,min(1,hypot(...velocity)),options,space);
   if(active && pending.length<2){
    const fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
    if(fence)pending.push(fence);
