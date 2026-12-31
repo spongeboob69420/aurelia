@@ -13,13 +13,19 @@ button{cursor:pointer;background:none;color:inherit;border:1px solid #ffffff66;b
 footer{bottom:7%;display:flex;flex-wrap:wrap;gap:2.6vw;align-items:center;font-size:13px;color:#fff9eeea}
 span{display:flex;align-items:center;gap:4px}kbd,footer svg{display:inline-grid;place-items:center;height:25px;min-width:25px;border:1px solid #ffffff66;border-radius:6px;font:12px/1 Arial;color:white;padding:0 5px;background:#ffffff0d}kbd:last-of-type,footer svg{margin-right:6px}footer svg{border:0;background:none;padding:0}
 @media(max-width:700px){h1{font-size:19vw}footer{gap:15px;max-width:90vw}main{top:58%}#menu{background:linear-gradient(0deg,#09051fee,transparent)}}
+#dust{pointer-events:none}
+#world{touch-action:none}
+#touch-pause,.touch-guide{display:none}
+.play.touch-flight #touch-pause{display:flex;position:fixed;z-index:2;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-height:44px;padding:0 14px;background:#170e33b8}
+@media(pointer:coarse){footer>.keyboard-guide{display:none}footer>.touch-guide{display:inline}}
 </style>
 <canvas id="world"></canvas><canvas id="dust"></canvas>
+<button id="touch-pause" type="button">Pause</button>
 <section id="menu">
 <header><svg width="48" height="48" viewBox="-24 -24 48 48" id="flower" fill="none" stroke="#ffe9be" stroke-width=".65"></svg>Fractal flight</header>
 <button id="sound" aria-label="Mute sound" title="Sound (M)"><svg viewBox="0 0 24 24" width="23" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-8v6"/><path id="slash" d="M2 2L22 22" opacity="0"/></svg></button>
 <main><h1>Aurelia</h1><button id="enter">Enter flight <svg width="21" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h18m-7-7 7 7-7 7"/></svg></button></main>
-<footer><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Fly</span><span><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4"><rect x="5" y="1" width="14" height="22" rx="7"/><path d="M12 5v5"/></svg> Look</span><span><kbd>Q</kbd><kbd>E</kbd> Descend / rise</span><span><kbd>Shift</kbd> Boost</span><span><kbd>Esc</kbd> Pause</span></footer>
+<footer><span class="touch-guide">Hold and drag one finger to fly. Drag a second finger to look.</span><span class="keyboard-guide"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Fly</span><span class="keyboard-guide"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4"><rect x="5" y="1" width="14" height="22" rx="7"/><path d="M12 5v5"/></svg> Look</span><span class="keyboard-guide"><kbd>Q</kbd><kbd>E</kbd> Descend / rise</span><span class="keyboard-guide"><kbd>Shift</kbd> Boost</span><span class="keyboard-guide"><kbd>Esc</kbd> Pause</span></footer>
 </section>
 <script id="frag" type="x-shader/x-fragment">#version 300 es
 precision highp float;
@@ -482,20 +488,24 @@ function gpuBusy(){
  }
  return false;
 }
-function start(){
+const touches={move:null,look:null};
+function start(event){
+ const touchStart=event?.pointerType==='touch'||window.matchMedia?.('(pointer: coarse)').matches;
+ document.body.classList.toggle('touch-flight',Boolean(touchStart));
  if(active)return;
  last=performance.now();nextDraw=0;lastDraw=-Infinity;elapsed=frames=0;
  active=true;document.body.classList.add('play');$('menu').inert=true;
  started=true;
  audio().catch(console.warn);
- try{canvas.requestPointerLock()?.catch(()=>{})}catch{}
+ if(!touchStart)try{canvas.requestPointerLock()?.catch(()=>{})}catch{}
 }
 function pause(){
- active=false;keys.clear();velocity=[0,0,0];document.body.classList.remove('play');if(started)$('enter').firstChild.nodeValue='Resume flight ';$('menu').inert=false;
+ active=false;touches.move=touches.look=null;keys.clear();velocity=[0,0,0];document.body.classList.remove('play');if(started)$('enter').firstChild.nodeValue='Resume flight ';$('menu').inert=false;
  if(document.pointerLockElement)document.exitPointerLock();
  mixAudio(0,0);dirty=true;
 }
 $('enter').onclick=start;
+$('touch-pause').onclick=pause;
 document.onpointerlockchange=()=>{if(!document.pointerLockElement&&active)pause()};
 window.onblur=pause;
 onkeydown=e=>{
@@ -521,6 +531,34 @@ function rotateView(yaw,pitch){
 rotateView(-.55,-.25);
 function look(x,y){if(x||y)rotateView(x*.0022,-y*.0022)}
 onmousemove=e=>{if(active&&(document.pointerLockElement||e.buttons))look(e.movementX,e.movementY)};
+canvas.onpointerdown=e=>{
+ if(!active||e.pointerType!=='touch')return;
+ const role=!touches.move?'move':!touches.look?'look':null;
+ if(!role)return;
+ document.body.classList.add('touch-flight');
+ canvas.setPointerCapture(e.pointerId);
+ touches[role]={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};
+};
+canvas.onpointermove=e=>{
+ if(e.pointerType!=='touch')return;
+ const aim=touches.look,move=touches.move;
+ if(aim?.id===e.pointerId){
+  look((e.clientX-aim.x)*1.7,(e.clientY-aim.y)*1.7);
+  aim.x=e.clientX;aim.y=e.clientY;
+ }else if(move?.id===e.pointerId){
+  move.dx=e.clientX-move.x;move.dy=e.clientY-move.y;
+ }
+};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+ for(const role of ['move','look'])if(touches[role]?.id===e.pointerId)touches[role]=null;
+};
+function touchThrust(){
+ const move=touches.move;
+ if(!move)return [0,0,0];
+ const distance=hypot(move.dx,move.dy);
+ const strength=clamp((distance-5)/55,0,1);
+ return [move.dx*strength/max(1,distance),0,move.dy*strength/max(1,distance)];
+}
 const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b));
 function camera(){return basis}
 const streaks=Array.from({length:89},()=>[Math.random(),Math.random(),Math.random()]);
@@ -547,7 +585,7 @@ function frame(now){
  if(active){
   activeTime=(activeTime+raw)%colorPeriod;
   look(axis('ArrowRight','ArrowLeft')*dt*680,axis('ArrowDown','ArrowUp')*dt*680);
-  let desired=[axis('KeyD','KeyA'),axis('KeyE','KeyQ'),axis('KeyS','KeyW')];
+  let desired=add([axis('KeyD','KeyA'),axis('KeyE','KeyQ'),axis('KeyS','KeyW')],touchThrust());
   const boost=keys.has('ShiftLeft')||keys.has('ShiftRight');
   desired=mul(desired,(boost?2.65:1)/max(1,hypot(...desired)));
   velocity=add(velocity,add(desired,velocity,-1),1-Math.exp(-dt*7));
